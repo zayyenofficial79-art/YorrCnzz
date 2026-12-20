@@ -64,7 +64,7 @@ let chat=document.getElementById('chat');
 chat.innerHTML+=`<div class="msg">${pesan}</div>`;
 document.getElementById('pesan').value='';
 try{
-let res=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({model:'llama-3.3-70b-versatile',messages:[{role:'system',content:'Kamu Yorr AI, asisten ramah, sopan, bahasa gaul Indonesia.'},{role:'user',content:pesan}]})});
+let res=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({model:'openai/gpt-oss-120b',messages:[{role:'system',content:'Kamu Yorr AI, asisten ramah, sopan, bahasa gaul Indonesia.'},{role:'user',content:pesan}]})});
 let data=await res.json();
 let balas=data.choices?.[0]?.message?.content||'Gagal jawab beb, cek API Key!';
 chat.innerHTML+=`<div class="msg ai">${balas}</div>`;
