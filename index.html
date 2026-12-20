@@ -16,40 +16,20 @@ button{width:100%;padding:13px;border-radius:999px;border:none;background:#FFD70
 .msg{margin:8px 0;padding:10px 12px;border-radius:12px;background:#222;color:#fff;align-self:flex-start;max-width:90%}
 .msg.me{background:#333;color:#FFD700;align-self:flex-end}
 .ai{background:#1a2a1a}
+.music-box{text-align:center}
+.music-box iframe{width:100%;height:200px;border-radius:12px;border:1px solid #FFD700}
 </style>
 </head>
 <body>
-<div class="header"><h1>👑 YorrCnzz</h1><p>Yorr AI - Kaya Meta AI, Gratis, Tanpa Limit</p></div>
-<div class="card">
-<h2>🤖 Yorr AI</h2>
-<div id="chat"><div class="msg ai">Halo beb! Aku Yorr AI. Tanya apa aja!</div></div>
-<textarea id="pesan" placeholder="Ketik pesan..."></textarea>
-<button onclick="kirim()">KIRIM KE YORR AI</button>
+<div class="header"><h1>👑 YorrCnzz</h1><p>Yorr AI + Monolog - Chat Sambil Dengerin Lagu</p></div>
+
+<div class="card music-box">
+<h2>🎵 Monolog - Pamungkas</h2>
+<p style="margin:8px 0;color:#fff">Alasan masih bersama, bukan karena terlanjur lama...</p>
+<iframe id="player" src="https://www.youtube.com/embed/EZzZU2JNgJ8" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+<button onclick="playLagu()">▶️ PUTAR LAGU</button>
+<button onclick="stopLagu()" style="background:#fff">⏹️ STOP LAGU</button>
 </div>
-<script>
-const APIKEY='gsk_'+'qOo2uYqH6xKDPv83ais8WGdyb3FY16a3dCbyHttLjm1nY79cvU6N';
-async function kirim(){
-let pesan=document.getElementById('pesan').value;
-if(!pesan) return alert('Ketik dulu beb!');
-let chat=document.getElementById('chat');
-let myDiv=document.createElement('div');
-myDiv.className='msg me';
-myDiv.textContent=pesan;
-chat.appendChild(myDiv);
-document.getElementById('pesan').value='';
-let loadDiv=document.createElement('div');
-loadDiv.className='msg ai';
-loadDiv.textContent='🖥️ YorrAi Mengetik...;'
-chat.appendChild(loadDiv);
-chat.scrollTop=chat.scrollHeight;
-try{
-let res=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Authorization':'Bearer '+APIKEY,'Content-Type':'application/json'},body:JSON.stringify({model:'openai/gpt-oss-120b',messages:[{role:'system',content:'Kamu Yorr AI, asisten gaul Indonesia, ramah, jawab apa aja.'},{role:'user',content:pesan}]})});
-let data=await res.json();
-let balas=data.choices?.[0]?.message?.content||'Gagal beb, cek API Key!';
-loadDiv.textContent=balas;
-}catch(e){ loadDiv.textContent='Eror beb, coba lagi!' }
-chat.scrollTop=chat.scrollHeight;
-}
-</script>
-</body>
-</html>
+
+<div class="card">
+<h2>🤖 Yorr AI</
