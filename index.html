@@ -6,13 +6,82 @@
 <title>YorrCnzz 👑</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
-body{background:#FFF8E1;color:#000}
-.header{background:#FFD700;text-align:center;padding:25px 10px}
-.header h1{font-size:34px;color:#000}
-.header p{color:#333}
-.card{background:#fff;border:2px solid #FFD700;border-radius:18px;margin:12px;padding:16px;box-shadow:0 4px 10px rgba(0,0,0,0.1)}
-textarea{width:100%;padding:12px;border-radius:12px;border:2px solid #FFD700;background:#fff;color:#000;margin-top:8px}
-input{width:100%;padding:12px;border-radius:12px;border:2px solid #FFD700;background:#fff;color:#000;margin-top:8px}
-button{width:100%;padding:13px;border-radius:999px;border:none;background:#000;color:#FFD700;font-weight:900;margin-top:10px}
-#chat{height:320px;overflow:auto;background:#FFF8E1;border-radius:12px;padding:10px;margin-top:10px;display:flex;flex-direction:column;border:1px solid #FFD700}
-.msg{margin:8px 0;padding:10px 12px;border-radius:12px;background
+body{background:#0a0a0a;color:#FFD700}
+.header{background:#1a1a1a;text-align:center;padding:25px 10px;border-bottom:2px solid #FFD700}
+.header h1{font-size:32px}
+.card{background:#151515;border:1px solid #333;border-radius:18px;margin:12px;padding:16px}
+textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #FFD700;background:#000;color:#fff;margin-top:8px}
+input{width:100%;padding:12px;border-radius:12px;border:1px solid #FFD700;background:#000;color:#fff;margin-top:8px}
+button{width:100%;padding:13px;border-radius:999px;border:none;background:#FFD700;color:#000;font-weight:900;margin-top:10px}
+#chat{height:320px;overflow:auto;background:#000;border-radius:12px;padding:10px;margin-top:10px;display:flex;flex-direction:column}
+.msg{margin:8px 0;padding:10px 12px;border-radius:12px;background:#222;color:#fff;align-self:flex-start;max-width:90%}
+.msg.me{background:#333;color:#FFD700;align-self:flex-end}
+.ai{background:#1a2a1a}
+.music-box{text-align:center}
+.music-box iframe{width:100%;height:220px;border-radius:12px;border:1px solid #FFD700;margin-top:10px}
+.chip{display:inline-block;background:#333;color:#FFD700;padding:8px 12px;border-radius:999px;margin:4px;font-size:13px}
+</style>
+</head>
+<body>
+<div class="header"><h1>👑 YorrCnzz</h1><p>Yorr AI + Yorr Music</p></div>
+
+<div class="card">
+<h2>🤖 Yorr AI - ADA DI SINI BEB!</h2>
+<div id="chat"><div class="msg ai">Halo beb! Aku Yorr AI. Tanya apa aja!</div></div>
+<textarea id="pesan" placeholder="Ketik pesan..."></textarea>
+<button onclick="kirim()">KIRIM KE YORR AI</button>
+</div>
+
+<div class="card music-box">
+<h2>🎵 YORR MUSIC</h2>
+<p style="margin:8px 0;color:#fff">Cari lagu kesukaan lu, langsung putar di web ini!</p>
+<input id="cariLagu" placeholder="Cari lagu... contoh: Monolog Pamungkas">
+<button onclick="cariLagu()">🔍 CARI LAGU</button>
+<p style="margin-top:10px">Cepat:</p>
+<div>
+<span class="chip" onclick="cepat('Monolog Pamungkas')">Monolog</span>
+<span class="chip" onclick="cepat('Bernadya Satu Bulan')">Bernadya</span>
+<span class="chip" onclick="cepat('Hindia Cincin')">Hindia</span>
+<span class="chip" onclick="cepat('Nadin Sorai')">Nadin</span>
+</div>
+<iframe id="player" src="https://www.youtube.com/embed/EZzZU2JNgJ8?rel=0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+<p id="laguJudul" style="margin-top:8px;color:#fff">Lagi main: Monolog - Pamungkas</p>
+</div>
+
+<script>
+const APIKEY='gsk_'+'ISI_KEY_LU_DISINI';
+function cariLagu(){
+let q=document.getElementById('cariLagu').value;
+if(!q) return alert('Ketik judul lagu dulu beb!');
+document.getElementById('player').src='https://www.youtube.com/embed?listType=search&list='+encodeURIComponent(q)+'&autoplay=1';
+document.getElementById('laguJudul').textContent='Lagi main: '+q;
+}
+function cepat(q){
+document.getElementById('cariLagu').value=q;
+cariLagu();
+}
+async function kirim(){
+let pesan=document.getElementById('pesan').value;
+if(!pesan) return alert('Ketik dulu beb!');
+let chat=document.getElementById('chat');
+let myDiv=document.createElement('div');
+myDiv.className='msg me';
+myDiv.textContent=pesan;
+chat.appendChild(myDiv);
+document.getElementById('pesan').value='';
+let loadDiv=document.createElement('div');
+loadDiv.className='msg ai';
+loadDiv.textContent='Yorr AI lagi ngetik...';
+chat.appendChild(loadDiv);
+chat.scrollTop=chat.scrollHeight;
+try{
+let res=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Authorization':'Bearer '+APIKEY,'Content-Type':'application/json'},body:JSON.stringify({model:'openai/gpt-oss-120b',messages:[{role:'system',content:'Kamu Yorr AI, asisten gaul Indonesia, ramah, jawab apa aja.'},{role:'user',content:pesan}]})});
+let data=await res.json();
+let balas=data.choices?.[0]?.message?.content||'Gagal beb, cek API Key!';
+loadDiv.textContent=balas;
+}catch(e){ loadDiv.textContent='Eror beb, coba lagi!' }
+chat.scrollTop=chat.scrollHeight;
+}
+</script>
+</body>
+</html>
