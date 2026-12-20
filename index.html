@@ -8,7 +8,6 @@
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
 body{background:#0a0a0a;color:#FFD700}
 .header{background:#1a1a1a;text-align:center;padding:25px 10px;border-bottom:2px solid #FFD700}
-.header h1{font-size:32px}
 .card{background:#151515;border:1px solid #333;border-radius:18px;margin:12px;padding:16px}
 textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #FFD700;background:#000;color:#fff;margin-top:8px}
 input{width:100%;padding:12px;border-radius:12px;border:1px solid #FFD700;background:#000;color:#fff;margin-top:8px}
@@ -17,68 +16,72 @@ button{width:100%;padding:13px;border-radius:999px;border:none;background:#FFD70
 .msg{margin:8px 0;padding:10px 12px;border-radius:12px;background:#222;color:#fff;align-self:flex-start;max-width:90%}
 .msg.me{background:#333;color:#FFD700;align-self:flex-end}
 .ai{background:#1a2a1a}
-.music-box{text-align:center}
-.music-box iframe{width:100%;height:220px;border-radius:12px;border:1px solid #FFD700;margin-top:10px}
 .chip{display:inline-block;background:#333;color:#FFD700;padding:8px 12px;border-radius:999px;margin:4px;font-size:13px}
+audio{width:100%;margin-top:10px}
+#hasil div{background:#222;padding:10px;border-radius:12px;margin-top:8px;color:#fff}
 </style>
 </head>
 <body>
 <div class="header"><h1>👑 YorrCnzz</h1><p>Yorr AI + Yorr Music</p></div>
 
 <div class="card">
-<h2>🤖 Yorr AI - ADA DI SINI BEB!</h2>
+<h2>🤖 Yorr AI</h2>
 <div id="chat"><div class="msg ai">Halo beb! Aku Yorr AI. Tanya apa aja!</div></div>
 <textarea id="pesan" placeholder="Ketik pesan..."></textarea>
 <button onclick="kirim()">KIRIM KE YORR AI</button>
 </div>
 
-<div class="card music-box">
+<div class="card">
 <h2>🎵 YORR MUSIC</h2>
-<p style="margin:8px 0;color:#fff">Cari lagu kesukaan lu, langsung putar di web ini!</p>
-<input id="cariLagu" placeholder="Cari lagu... contoh: Monolog Pamungkas">
+<p style="color:#fff;margin:8px 0">Cari lagu apa aja, langsung play disini!</p>
+<input id="cariLagu" placeholder="Cari lagu... contoh: Creep Radiohead">
 <button onclick="cariLagu()">🔍 CARI LAGU</button>
-<p style="margin-top:10px">Cepat:</p>
-<div>
+<div style="margin-top:10px">
 <span class="chip" onclick="cepat('Monolog Pamungkas')">Monolog</span>
-<span class="chip" onclick="cepat('Bernadya Satu Bulan')">Bernadya</span>
-<span class="chip" onclick="cepat('Hindia Cincin')">Hindia</span>
-<span class="chip" onclick="cepat('Nadin Sorai')">Nadin</span>
+<span class="chip" onclick="cepat('Creep Radiohead')">Creep</span>
+<span class="chip" onclick="cepat('Bernadya')">Bernadya</span>
+<span class="chip" onclick="cepat('Hindia')">Hindia</span>
 </div>
-<iframe id="player" src="https://www.youtube.com/embed/EZzZU2JNgJ8?rel=0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-<p id="laguJudul" style="margin-top:8px;color:#fff">Lagi main: Monolog - Pamungkas</p>
+<div id="hasil"></div>
+<audio id="audio" controls style="display:none"></audio>
+<p id="laguJudul" style="margin-top:8px;color:#fff">Cari lagu dulu beb!</p>
 </div>
 
 <script>
-const APIKEY='gsk_'+'ISI_KEY_LU_DISINI';
-function cariLagu(){
+const APIKEY='gsk_'+'9XUZtEzEnHWmAjKIvSyuWGdyb3FYQaEnCRwdSE4TEf5JbqdL3ijf';
+async function cariLagu(){
 let q=document.getElementById('cariLagu').value;
 if(!q) return alert('Ketik judul lagu dulu beb!');
-document.getElementById('player').src='https://www.youtube.com/embed?listType=search&list='+encodeURIComponent(q)+'&autoplay=1';
-document.getElementById('laguJudul').textContent='Lagi main: '+q;
+document.getElementById('laguJudul').textContent='Lagi nyari: '+q+'...';
+let res=await fetch('https://itunes.apple.com/search?term='+encodeURIComponent(q)+'&media=music&limit=5');
+let data=await res.json();
+let hasil=document.getElementById('hasil');
+hasil.innerHTML='';
+if(!data.results.length){ hasil.innerHTML='<p>Lagunya ga ketemu beb, coba judul lain!</p>'; return; }
+data.results.forEach(l=>{
+let d=document.createElement('div');
+d.innerHTML='<b>'+l.trackName+'</b><br>'+l.artistName+'<br><button onclick="playLagu(\''+l.previewUrl+'\',\''+l.trackName.replace(/'/g,'')+'\')">▶️ PLAY</button>';
+hasil.appendChild(d);
+});
 }
-function cepat(q){
-document.getElementById('cariLagu').value=q;
-cariLagu();
+function cepat(q){ document.getElementById('cariLagu').value=q; cariLagu(); }
+function playLagu(url,judul){
+let a=document.getElementById('audio');
+a.style.display='block'; a.src=url; a.play();
+document.getElementById('laguJudul').textContent='Lagi main: '+judul;
 }
 async function kirim(){
 let pesan=document.getElementById('pesan').value;
 if(!pesan) return alert('Ketik dulu beb!');
 let chat=document.getElementById('chat');
-let myDiv=document.createElement('div');
-myDiv.className='msg me';
-myDiv.textContent=pesan;
-chat.appendChild(myDiv);
+let myDiv=document.createElement('div'); myDiv.className='msg me'; myDiv.textContent=pesan; chat.appendChild(myDiv);
 document.getElementById('pesan').value='';
-let loadDiv=document.createElement('div');
-loadDiv.className='msg ai';
-loadDiv.textContent='Yorr AI lagi ngetik...';
-chat.appendChild(loadDiv);
+let loadDiv=document.createElement('div'); loadDiv.className='msg ai'; loadDiv.textContent='Yorr AI lagi ngetik...'; chat.appendChild(loadDiv);
 chat.scrollTop=chat.scrollHeight;
 try{
 let res=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Authorization':'Bearer '+APIKEY,'Content-Type':'application/json'},body:JSON.stringify({model:'openai/gpt-oss-120b',messages:[{role:'system',content:'Kamu Yorr AI, asisten gaul Indonesia, ramah, jawab apa aja.'},{role:'user',content:pesan}]})});
 let data=await res.json();
-let balas=data.choices?.[0]?.message?.content||'Gagal beb, cek API Key!';
-loadDiv.textContent=balas;
+loadDiv.textContent=data.choices?.[0]?.message?.content||'Gagal beb, cek API Key!';
 }catch(e){ loadDiv.textContent='Eror beb, coba lagi!' }
 chat.scrollTop=chat.scrollHeight;
 }
