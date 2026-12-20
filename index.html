@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YorrCnzz 👑</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#0a0a0a;color:#FFD700}
+.header{background:#1a1a1a;text-align:center;padding:25px 10px;border-bottom:2px solid #FFD700}
+.header h1{font-size:32px}
+.card{background:#151515;border:1px solid #333;border-radius:18px;margin:12px;padding:16px}
+textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #FFD700;background:#000;color:#fff;margin-top:8px}
+button{width:100%;padding:13px;border-radius:999px;border:none;background:#FFD700;color:#000;font-weight:900;margin-top:10px}
+#chat{height:300px;overflow:auto;background:#000;border-radius:12px;padding:10px;margin-top:10px}
+.msg{margin:8px 0;padding:8px 12px;border-radius:12px;background:#222;color:#fff}
+.ai{background:#1a2a1a}
+</style>
+</head>
+<body>
+<div class="header"><h1>👑 YorrCnzz</h1><p>Yorr AI - Gratis Tanpa API Key</p></div>
+<div class="card">
+<h2>🤖 Yorr AI</h2>
+<div id="chat"><div class="msg ai">Halo beb! Aku Yorr AI. Tanya apa aja, gratis!</div></div>
+<textarea id="pesan" placeholder="Ketik pesan..."></textarea>
+<button onclick="kirim()">KIRIM KE YORR AI</button>
+</div>
+<script>
+async function kirim(){
+let pesan=document.getElementById('pesan').value;
+if(!pesan) return alert('Ketik dulu beb!');
+let chat=document.getElementById('chat');
+chat.innerHTML+=`<div class="msg">${pesan}</div>`;
+document.getElementById('pesan').value='';
+chat.innerHTML+=`<div class="msg ai" id="loading">Yorr AI lagi ngetik...</div>`;
+try{
+let res=await fetch('https://text.pollinations.ai/'+encodeURIComponent(pesan));
+let balas=await res.text();
+document.getElementById('loading').innerHTML=balas;
+}catch(e){ document.getElementById('loading').innerHTML='Eror beb, coba lagi!' }
+chat.scrollTop=chat.scrollHeight;
+}
+</script>
+</body>
+</html>
