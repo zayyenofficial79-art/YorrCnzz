@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YorrCnzz</title>
+<style>
+body{background:#0a0a0a;color:#FFD700;font-family:sans-serif;margin:0}
+h1{text-align:center;padding:20px 0 0}
+.tabs{display:flex;gap:10px;padding:12px}
+.tabs button{flex:1;padding:13px;border-radius:999px;border:none;background:#333;color:#FFD700;font-weight:900}
+.tabs button.on{background:#FFD700;color:#000}
+.card{background:#151515;margin:12px;padding:16px;border-radius:18px}
+input,textarea{width:100%;padding:12px;border-radius:12px;background:#000;color:#fff;border:1px solid #FFD700;margin-top:8px;box-sizing:border-box}
+.btn{width:100%;padding:13px;border-radius:999px;background:#FFD700;font-weight:900;margin-top:10px;border:none}
+#chat{height:280px;overflow:auto;background:#000;padding:10px;margin-top:10px;border-radius:12px}
+.msg{background:#222;padding:10px;margin:8px 0;border-radius:12px;color:#fff}
+.chip{display:inline-block;background:#333;color:#FFD700;padding:8px 12px;border-radius:999px;margin:4px}
+.hasil{background:#222;padding:10px;margin-top:8px;border-radius:12px;color:#fff}
+</style>
+</head>
+<body>
+<h1>👑 YorrCnzz</h1>
+<div class="tabs"><button id="t1" class="on" onclick="show('ai')">YORR AI</button><button id="t2" onclick="show('music')">YORR MUSIC</button></div>
+
+<div id="pAI" class="card">
+<div id="chat"><div class="msg">Halo beb! Aku Yorr AI!</div></div>
+<textarea id="pesan" placeholder="Ketik..."></textarea>
+<button class="btn" onclick="kirim()">KIRIM</button>
+</div>
+
+<div id="pM" class="card" style="display:none">
+<input id="cari" placeholder="Ketik lagu... contoh Creep">
+<button class="btn" onclick="cari()">CARI LAGU</button>
+<div>
+<span class="chip" onclick="cepat('Creep Radiohead')">Creep</span>
+<span class="chip" onclick="cepat('Bernadya')">Bernadya</span>
+<span class="chip" onclick="cepat('Hindia')">Hindia</span>
+</div>
+<div id="hasil"></div>
+<audio id="au" controls style="display:none;width:100%"></audio>
+<p id="judul">Cari lagu dulu beb!</p>
+</div>
+
+<script>
+const K='gsk_'+'9XUZtEzEnHWmAjKIvSyuWGdyb3FYQaEnCRwdSE4TEf5JbqdL3ijf';
+function show(p){
+document.getElementById('pAI').style.display=p=='ai'?'block':'none';
+document.getElementById('pM').style.display=p=='music'?'block':'none';
+document.getElementById('t1').className=p=='ai'?'on':'';
+document.getElementById('t2').className=p=='music'?'on':'';
+}
+let list=[];
+function cepat(q){document.getElementById('cari').value=q;cari();}
+async function cari(){
+let q=document.getElementById('cari').value.trim();
+if(!q){alert('Ketik lagu dulu beb!');return;}
+document.getElementById('hasil').innerHTML='Nyari '+q+'...';
+try{
+let r=await fetch('https://itunes.apple.com/search?term='+encodeURIComponent(q)+'&media=music&limit=6');
+let d=await r.json();
+list=d.results||[];
+let h=document.getElementById('hasil');h.innerHTML='';
+if(list.length==0){h.innerHTML='Ga ketemu beb, coba judul lain!';return;}
+list.forEach((l,i)=>{
+h.innerHTML+='<div class="hasil"><b>'+l.trackName+'</b><br>'+l.artistName+'<br><button class="btn" onclick="play('+i+')">PLAY</button></div>';
+});
+}catch(e){document.getElementById('hasil').innerHTML='Gagal beb, cek internet lu, coba lagi!';}
+}
+function play(i){
+let l=list[i];
+let a=document.getElementById('au');
+a.style.display='block';a.src=l.previewUrl;a.play();
+document.getElementById('judul').textContent='Main: '+l.trackName+' - '+l.artistName;
+}
+async function kirim(){
+let p=document.getElementById('pesan').value;
+if(!p)return;
+let c=document.getElementById('chat');
+c.innerHTML+='<div class="msg">'+p+'</div>';
+document.getElementById('pesan').value='';
+let ld=document.createElement('div');ld.className='msg';ld.textContent='Ngetik...';c.appendChild(ld);
+try{
+let r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Authorization':'Bearer '+K,'Content-Type':'application/json'},body:JSON.stringify({model:'openai/gpt-oss-120b',messages:[{role:'user',content:p}]})});
+let d=await r.json();
+ld.textContent=d.choices?.[0]?.message?.content||'Cek Key beb';
+}catch(e){ld.textContent='Eror beb, coba lagi!';}
+}
+</script>
+</body>
+</html>
