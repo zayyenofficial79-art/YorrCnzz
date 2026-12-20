@@ -7,30 +7,9 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
 body{background:#0a0a0a;color:#FFD700}
-.header{background:#1a1a1a;text-align:center;padding:25px 10px;border-bottom:2px solid #FFD700}
-.card{background:#151515;border:1px solid #333;border-radius:18px;margin:12px;padding:16px}
-textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #FFD700;background:#000;color:#fff;margin-top:8px}
-input{width:100%;padding:12px;border-radius:12px;border:1px solid #FFD700;background:#000;color:#fff;margin-top:8px}
-button{width:100%;padding:13px;border-radius:999px;border:none;background:#FFD700;color:#000;font-weight:900;margin-top:10px}
-#chat{height:320px;overflow:auto;background:#000;border-radius:12px;padding:10px;margin-top:10px;display:flex;flex-direction:column}
-.msg{margin:8px 0;padding:10px 12px;border-radius:12px;background:#222;color:#fff;align-self:flex-start;max-width:90%}
-.msg.me{background:#333;color:#FFD700;align-self:flex-end}
-.ai{background:#1a2a1a}
-.chip{display:inline-block;background:#333;color:#FFD700;padding:8px 12px;border-radius:999px;margin:4px;font-size:13px}
-audio{width:100%;margin-top:10px}
-.hasil-item{background:#222;padding:10px;border-radius:12px;margin-top:8px;color:#fff}
-</style>
-</head>
-<body>
-<div class="header"><h1>👑 YorrCnzz</h1><p>Yorr AI + Yorr Music</p></div>
-
-<div class="card">
-<h2>🤖 Yorr AI</h2>
-<div id="chat"><div class="msg ai">Halo beb! Aku Yorr AI. Tanya apa aja!</div></div>
-<textarea id="pesan" placeholder="Ketik pesan..."></textarea>
-<button onclick="kirim()">KIRIM KE YORR AI</button>
-</div>
-
-<div class="card">
-<h2>🎵 YORR MUSIC</h2>
-<p style="color:#fff;margin:8px 0">Cari lagu apa aja, klik
+.header{background:#1a1a1a;text-align:center;padding:20px 10px;border-bottom:2px solid #FFD700}
+.tabs{display:flex;gap:10px;padding:12px}
+.tabs button{flex:1;padding:13px;border-radius:999px;border:none;background:#333;color:#FFD700;font-weight:900}
+.tabs button.on{background:#FFD700;color:#000}
+.card{background:#151515;border:1px solid #333;border-radius:18px;margin:0 12px 12px;padding:16px}
+textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #FFD700;background:#000;color:#
