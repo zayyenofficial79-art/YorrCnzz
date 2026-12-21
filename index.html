@@ -40,6 +40,7 @@ input,textarea{width:100%;padding:12px;border-radius:12px;background:#000;color:
 <div id="hasil"></div>
 <audio id="au" controls style="display:none;width:100%"></audio>
 <p id="judul">Cari lagu dulu beb!</p>
+<div id="player" style="display:none;margin-top:10px"></div>
 </div>
 
 <script>
@@ -71,10 +72,12 @@ h.innerHTML+='<div class="hasil"><b>'+l.name+'</b><br>'+art+' • '+menit+'<br><
 }
 function play(i){
 let l=list[i];
-let url=l.downloadUrl?.[l.downloadUrl.length-1]?.url || l.downloadUrl?.[0]?.url;
-let a=document.getElementById('au');
-a.style.display='block';a.src=url;a.play();
-document.getElementById('judul').textContent='Main FULL: '+l.name;
+let judul=(l.name||l.trackName)+' '+(l.artists?.primary?.[0]?.name||l.artistName||'');
+document.getElementById('judul').textContent='Main FULL: '+judul;
+let p=document.getElementById('player');
+p.style.display='block';
+p.innerHTML='<iframe width="100%" height="200" src="https://www.youtube.com/embed?listType=search&list='+encodeURIComponent(judul)+'&autoplay=1" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
+let a=document.getElementById('au');a.style.display='none';
 }
 async function cari(){
 let q=document.getElementById('cari').value.trim();
