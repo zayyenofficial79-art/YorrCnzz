@@ -38,13 +38,12 @@ input,textarea{width:100%;padding:12px;border-radius:12px;background:#000;color:
 <span class="chip" onclick="cepat('Hindia')">Hindia</span>
 </div>
 <div id="hasil"></div>
-<audio id="au" controls style="display:none;width:100%"></audio>
 <p id="judul">Cari lagu dulu beb!</p>
 <div id="player" style="display:none;margin-top:10px"></div>
 </div>
 
 <script>
-const K='gsk_'+'9XUZtEzEnHWmAjKIvSyuWGdyb3FYQaEnCRwdSE4TEf5JbqdL3ijf';
+const K='gsk_'+'ISI_KEY_LU_DISINI';
 function show(p){
 document.getElementById('pAI').style.display=p=='ai'?'block':'none';
 document.getElementById('pM').style.display=p=='music'?'block':'none';
@@ -57,63 +56,35 @@ async function cari(){
 let q=document.getElementById('cari').value.trim();
 if(!q){alert('Ketik lagu dulu beb!');return;}
 document.getElementById('hasil').innerHTML='Nyari '+q+'...';
-try{
-let r=await fetch('https://saavn.dev/api/search/songs?query='+encodeURIComponent(q));
+let r=await fetch('https://itunes.apple.com/search?term='+encodeURIComponent(q)+'&media=music&limit=6');
 let d=await r.json();
-list=d.data.results||[];
+list=d.results||[];
 let h=document.getElementById('hasil');h.innerHTML='';
 if(list.length==0){h.innerHTML='Ga ketemu beb!';return;}
-list.slice(0,6).forEach((l,i)=>{
-let art=l.artists?.primary?.map(a=>a.name).join(', ')||'';
-let menit=Math.floor(l.duration/60)+':'+String(l.duration%60).padStart(2,'0');
-h.innerHTML+='<div class="hasil"><b>'+l.name+'</b><br>'+art+' • '+menit+'<br><button class="btn" onclick="play('+i+')">▶️ PLAY FULL</button></div>';
+list.forEach((l,i)=>{
+h.innerHTML+='<div class="hasil"><b>'+l.trackName+'</b><br>'+l.artistName+'<br><button class="btn" onclick="play('+i+')">▶️ PLAY FULL DI WEB</button></div>';
 });
-}catch(e){document.getElementById('hasil').innerHTML='Gagal beb, coba lagi!';}
 }
 function play(i){
 let l=list[i];
-let judul=(l.name||l.trackName)+' '+(l.artists?.primary?.[0]?.name||l.artistName||'');
+let judul=l.trackName+' '+l.artistName;
 document.getElementById('judul').textContent='Main FULL: '+judul;
 let p=document.getElementById('player');
 p.style.display='block';
-p.innerHTML='<iframe width="100%" height="200" src="https://www.youtube.com/embed?listType=search&list='+encodeURIComponent(judul)+'&autoplay=1" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
-let a=document.getElementById('au');a.style.display='none';
+p.innerHTML='<iframe width="100%" height="220" src="https://www.youtube.com/embed?listType=search&list='+encodeURIComponent(judul)+'&autoplay=1" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
 }
-async function cari(){
-let q=document.getElementById('cari').value.trim();
-if(!q){alert('Ketik lagu dulu beb!');return;}
-document.getElementById('hasil').innerHTML='Nyari '+q+'...';
-let urls=[
-'https://saavn.dev/api/search/songs?query='+encodeURIComponent(q),
-'https://saavn.me/search/songs?query='+encodeURIComponent(q),
-'https://jiosaavn-api-privatecvc2.vercel.app/api/search/songs?query='+encodeURIComponent(q)
-];
-for(let u of urls){
+async function kirim(){
+let p=document.getElementById('pesan').value;
+if(!p)return;
+let c=document.getElementById('chat');
+c.innerHTML+='<div class="msg">'+p+'</div>';
+document.getElementById('pesan').value='';
+let ld=document.createElement('div');ld.className='msg';ld.textContent='Ngetik...';c.appendChild(ld);
 try{
-let r=await fetch(u);
+let r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Authorization':'Bearer '+K,'Content-Type':'application/json'},body:JSON.stringify({model:'openai/gpt-oss-120b',messages:[{role:'user',content:p}]})});
 let d=await r.json();
-let res=d.data?.results || d.data || d.results || [];
-if(res && res.length>0){
-list=res;
-let h=document.getElementById('hasil');h.innerHTML='';
-list.slice(0,6).forEach((l,i)=>{
-let art=l.artists?.primary?.map(a=>a.name).join(', ')||l.primaryArtists||'';
-let dur=l.duration||0;
-let menit=Math.floor(dur/60)+':'+String(dur%60).padStart(2,'0');
-h.innerHTML+='<div class="hasil"><b>'+l.name+'</b><br>'+art+' • '+menit+'<br><button class="btn" onclick="play('+i+')">▶️ PLAY FULL</button></div>';
-});
-return;
-}
-}catch(e){}
-}
-// KALO SEMUA SAAVN GAGAL, PAKE ITUNES BIAR TETEP MUNCUL BEB
-try{
-let r=await fetch('https://itunes.apple.com/search?term='+encodeURIComponent(q)+'&media=music&limit=6');
-let d=await r.json();
-list=(d.results||[]).map(x=>({name:x.trackName, artists:{primary:[{name:x.artistName}]}, duration:30, downloadUrl:[{url:x.previewUrl}]}));
-let h=document.getElementById('hasil');h.innerHTML='';
-list.forEach((l,i)=>{h.innerHTML+='<div class="hasil"><b>'+l.name+'</b><br>'+l.artists.primary[0].name+' • 0:30<br><button class="btn" onclick="play('+i+')">▶️ PLAY 30 DETIK</button></div>';});
-}catch(e){document.getElementById('hasil').innerHTML='Gagal beb, internet lu putus, coba lagi!';}
+ld.textContent=d.choices?.[0]?.message?.content||'Cek Key beb';
+}catch(e){ld.textContent='Eror beb!';}
 }
 </script>
 </body>
