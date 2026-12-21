@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YORR MUSIC</title>
+<style>
+body{margin:0;background:#111;color:#fff;font-family:sans-serif;display:flex;justify-content:center;padding:20px}
+.box{background:#1e1e1e;width:100%;max-width:500px;padding:16px;border-radius:16px}
+input{width:100%;padding:12px;border-radius:8px;border:none;background:#2a2a2a;color:#fff;box-sizing:border-box;margin-top:8px}
+button{width:100%;padding:12px;margin-top:8px;border-radius:8px;border:none;background:red;color:#fff;font-weight:bold}
+iframe{width:100%;height:280px;border:none;border-radius:12px;margin-top:12px;background:#000}
+</style>
+</head>
+<body>
+<div class="box">
+<h3>YORR MUSIC PLAYER</h3>
+<input id="q" placeholder="tempel link youtube atau ID nya disini">
+<button onclick="play()">PUTAR</button>
+<input id="search" placeholder="cari judul lagu... contoh bernadya">
+<button onclick="cariYT()" style="background:#333">CARI DI YOUTUBE</button>
+<iframe id="yt" src="https://www.youtube.com/embed/kPa7bsKwL-c"></iframe>
+</div>
+<script>
+function getId(url){
+let id = url.match(/(?:v=|\/)([0-9A-Za-z_-]{11})/);
+return id ? id[1] : url;
+}
+function play(){
+let v = document.getElementById('q').value;
+let id = getId(v);
+document.getElementById('yt').src='https://www.youtube.com/embed/'+id+'?autoplay=1';
+}
+function cariYT(){
+let s = document.getElementById('search').value;
+window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(s), '_blank');
+}
+</script>
+</body>
+</html>
